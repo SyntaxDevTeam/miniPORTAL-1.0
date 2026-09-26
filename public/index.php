@@ -72,12 +72,12 @@ $router->add(
     'GET',
     '/admin',
     'core.admin',
-    static function (Request $_) use ($themeResolver): Response {
+    static function (Request $request) use ($themeResolver): Response {
         $page = new PageDefinition(
             'admin-dashboard',
             'Panel administracyjny',
             'dashboard',
-            (new BaseUiCatalog())->page()->regions,
+            (new BaseUiCatalog())->page($request->query)->regions,
             [new Breadcrumb('Start', '/'), new Breadcrumb('Panel')],
             [new PageAction('refresh', 'Odśwież', ActionIntent::Refresh)],
         );

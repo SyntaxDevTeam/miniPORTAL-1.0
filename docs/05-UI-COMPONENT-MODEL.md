@@ -150,7 +150,8 @@ Minimalny katalog publicznego UI API powinien objąć:
 Lista nie jest zamknięta, ale dodanie publicznego komponentu wymaga procesu opisanego w testach/theme contract.
 
 Pierwszy zaimplementowany pion publicznego API obejmuje `Heading`, `Text`,
-`Alert`, `Stack`, `Card`, `Form`, `TextField`, `SelectField` i `CheckboxField`.
+`Alert`, `Stack`, `Card`, `Form`, `TextField`, `SelectField`, `CheckboxField`,
+`StatePanel` i `DataTable`.
 Każdy komponent jest niemutowalnym obiektem
 semantycznym, ma renderer Base Theme oraz reprezentatywny stan w
 `BaseUiCatalog`. Renderery centralnie escapują tekst, zachowują poziom heading,
@@ -204,6 +205,13 @@ Tabela jest częstym źródłem duplikacji. Publiczny Table contract powinien ws
 
 Na mobile Theme może zmienić tabelę w zestaw kart, jeśli zachowane są semantyka i dostęp do tych samych działań.
 
+Zaimplementowany baseline `DataTable` wymaga stabilnych identyfikatorów wierszy
+i zgodności komórek z deklaracją kolumn. Obsługuje server-driven search, sort,
+filtry, paginację, akcje wiersza i akcje zbiorcze. Renderer Base Theme generuje
+semantyczne `table`, `caption`, nagłówki zakresu, `aria-sort` oraz nawigację
+paginacji. Puste, ładowane, zdegradowane, błędne i niedostępne stany są jawne,
+a nie wyprowadzane z przypadkowego braku danych.
+
 ## 7. Actions i Intents
 
 Zamiast ręcznego HTML + `onclick`, UI powinno opisywać action/intencję:
@@ -243,6 +251,10 @@ UI Renderer powinien umieć wyrenderować:
 - error replacement.
 
 Dzięki temu htmx/SSE korzystają z tego samego drzewa UI zamiast osobnych template'ów.
+
+`UiRenderer` realizuje obecnie pełną stronę, nazwany region, pojedynczy komponent,
+transport-neutral out-of-band update i error replacement. Adapter htmx/SSE może
+na tej podstawie dodać szczegóły transportu bez zmiany kodu modułu.
 
 ## 10. Component identity
 

@@ -213,6 +213,10 @@ mutujących providerów pozostają do wykonania.
 - pagination,
 - row/bulk actions.
 
+Baseline gotowy: semantyczne kolumny i identyfikatory wierszy, server-driven
+search/sort/filter/pagination, akcje wierszy i zbiorcze, jawne stany oraz
+responsywny renderer Base Theme. Dalsze adaptery interakcji należą do Epic G.
+
 ### E5. States
 
 - loading,
@@ -221,11 +225,17 @@ mutujących providerów pozostają do wykonania.
 - permission denied,
 - degraded.
 
+Baseline gotowy jako współdzielony `StatePanel` z wariantami loading, empty,
+error, permission denied i degraded oraz dostępnymi rolami status/alert.
+
 ### E6. Fragment rendering contract
 
 - full page,
 - named region,
 - single component.
+
+Baseline gotowy: pełna strona, region, komponent, out-of-band update i error
+replacement korzystają z tego samego rejestru rendererów aktywnego theme.
 
 ## Epic F — Theme Engine
 

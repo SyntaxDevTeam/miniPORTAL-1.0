@@ -14,6 +14,8 @@ use SyntaxDevTeam\MiniPortal\UI\Component\Form;
 use SyntaxDevTeam\MiniPortal\UI\Component\TextField;
 use SyntaxDevTeam\MiniPortal\UI\Component\SelectField;
 use SyntaxDevTeam\MiniPortal\UI\Component\CheckboxField;
+use SyntaxDevTeam\MiniPortal\UI\Component\DataTable;
+use SyntaxDevTeam\MiniPortal\UI\Component\StatePanel;
 use SyntaxDevTeam\MiniPortal\UI\Rendering\RendererRegistry;
 use SyntaxDevTeam\MiniPortal\UI\PageDefinition;
 use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\AlertRenderer;
@@ -25,6 +27,8 @@ use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\FormRenderer;
 use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\TextFieldRenderer;
 use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\SelectFieldRenderer;
 use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\CheckboxFieldRenderer;
+use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\DataTableRenderer;
+use SyntaxDevTeam\MiniPortal\UI\Theme\Base\Renderer\StatePanelRenderer;
 
 final class BaseTheme implements Theme
 {
@@ -55,6 +59,8 @@ final class BaseTheme implements Theme
         $registry->register(TextField::class, new TextFieldRenderer());
         $registry->register(SelectField::class, new SelectFieldRenderer());
         $registry->register(CheckboxField::class, new CheckboxFieldRenderer());
+        $registry->register(StatePanel::class, new StatePanelRenderer());
+        $registry->register(DataTable::class, new DataTableRenderer());
         return $registry;
     }
 

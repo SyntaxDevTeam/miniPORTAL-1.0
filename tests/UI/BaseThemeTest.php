@@ -16,6 +16,8 @@ use SyntaxDevTeam\MiniPortal\UI\Component\CheckboxField;
 use SyntaxDevTeam\MiniPortal\UI\Component\Form;
 use SyntaxDevTeam\MiniPortal\UI\Component\SelectField;
 use SyntaxDevTeam\MiniPortal\UI\Component\TextField;
+use SyntaxDevTeam\MiniPortal\UI\Component\DataTable;
+use SyntaxDevTeam\MiniPortal\UI\Component\StatePanel;
 use SyntaxDevTeam\MiniPortal\UI\Model\AlertSeverity;
 use SyntaxDevTeam\MiniPortal\UI\Model\ComponentIdentity;
 use SyntaxDevTeam\MiniPortal\UI\Model\PageRegion;
@@ -43,6 +45,8 @@ final class BaseThemeTest extends TestCase
             TextField::class,
             SelectField::class,
             CheckboxField::class,
+            StatePanel::class,
+            DataTable::class,
         ], $registered);
     }
 
@@ -77,6 +81,8 @@ final class BaseThemeTest extends TestCase
         self::assertStringContainsString('mp-card', $html);
         self::assertStringContainsString('mp-form', $html);
         self::assertStringContainsString('PostgreSQL', $html);
+        self::assertStringContainsString('Usługi platformy', $html);
+        self::assertStringContainsString('Nie uruchomiono jeszcze żadnych zadań.', $html);
     }
 
     public function testUnknownComponentFailsExplicitly(): void
