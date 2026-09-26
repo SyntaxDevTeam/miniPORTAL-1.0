@@ -10,6 +10,11 @@ Projekt pozostaje świadomie lekki i server-driven: PHP generuje HTML, MySQL/Mar
 
 Core Kernel posiada już bootstrap, bezpieczny error boundary, data-only package discovery, routing, capability registry i izolację błędu modułu. Service Platform dostarcza baseline cache, bezpiecznego filesystemu, PDO Storage, plan-first migracji schematu per pakiet, typowanego klienta HTTP oraz trwałego Jobs providera. UI Core posiada semantyczną definicję strony, formularze, tabele z wyszukiwaniem/sortowaniem/paginacją, standardowe stany i renderowanie fragmentów; Base Theme pozostaje obowiązkowym fallbackiem dla motywu Plasma. Nadal nie budujemy modułów domenowych takich jak Minecraft, VPS, PunisherX czy StableManagerX — najpierw platforma musi przejść kolejne kryteria roadmapy.
 
+Panel `/admin` posiada launch-ready ochronę sesyjną administratora bootstrap:
+hash hasła pozostaje w konfiguracji środowiska, logowanie rotuje identyfikator
+sesji, mutacje wymagają CSRF, a sesje mają idle i absolute timeout. Docelowy
+wieloużytkownikowy model ról i uprawnień pozostaje dalszym etapem Security Core.
+
 ## Zasady nadrzędne
 
 1. **Błędy lokalne pozostają lokalne.** Awaria pojedynczego modułu nie może powodować HTTP 500 dla całego portalu.
