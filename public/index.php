@@ -193,7 +193,7 @@ $router->add(
     'GET',
     '/auth/{provider}/callback',
     'core.auth.callback',
-    static function (Request $request) use ($oauth): Response {
+    static function (Request $request) use ($oauth, $logger, $runtime, $themeResolver): Response {
         if ($oauth === null) {
             return Response::text('Authentication is not configured.', 503)->withPrivateNoStore();
         }
@@ -216,7 +216,17 @@ $router->add(
                 'message' => $exception->getMessage(),
                 'correlation_id' => (string) $runtime->correlationId,
             ]);
-            return Response::text('External authentication failed.', 502)->withPrivateNoStore();
+            $page = new PageDefinition('login-error', 'Logowanie nie powiodło się', 'public', [
+                PageRegion::CONTENT => [new Alert(
+                    'Nie udało się zakończyć logowania. Spróbuj ponownie. Identyfikator błędu: '
+                    . (string) $runtime->correlationId,
+                    AlertSeverity::Error,
+                )],
+            ], [], [new PageAction('retry-login', 'Wróć do logowania', ActionIntent::Navigate, '/login')]);
+            return Response::html(
+                $themeResolver->resolve('plasma', $page->layoutRole)->theme->render($page),
+                503,
+            )->withPrivateNoStore();
         }
         if ($authenticated) {
             return Response::redirect('/admin');

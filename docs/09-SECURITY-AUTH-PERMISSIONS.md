@@ -154,6 +154,12 @@ zmiany statusu zapisuje zdarzenie audit z correlation ID.
 
 ## 12. Rate limiting
 
+Błąd zewnętrznego providera podczas callbacku zwraca stronę UI API ze statusem
+503, identyfikatorem błędu i akcją powrotu do logowania. Odpowiedź ma
+`Cache-Control: private, no-store`. Log diagnostyczny odrzuconego żądania GET
+zawiera host, ścieżkę i status HTTP; nie zawiera tokenu, parametrów URL ani
+treści odpowiedzi providera.
+
 Core powinien zapewnić centralną możliwość rate limit dla:
 
 - login/auth endpoints,

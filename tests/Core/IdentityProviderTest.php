@@ -15,6 +15,19 @@ use SyntaxDevTeam\MiniPortal\Library\Http\Model\HttpResponse;
 
 final class IdentityProviderTest extends TestCase
 {
+    public function testGitHubProfileRejectionReportsEndpointAndStatusWithoutResponseSecrets(): void
+    {
+        $http = new RecordingHttpClient([
+            new HttpResponse(200, [], '{"access_token":"private-token"}'),
+            new HttpResponse(403, [], '{"message":"private-response"}'),
+        ]);
+        $provider = new GitHubIdentityProvider($http, 'client', 'secret', 'https://portal.test/auth/github/callback');
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Identity provider rejected GET api.github.com/user (HTTP 403).');
+        $provider->resolveIdentity('code', 'verifier', 'nonce');
+    }
+
     public function testAllSupportedProvidersCarryStateAndExpectedProtocolProtections(): void
     {
         $http = new class implements HttpClient {

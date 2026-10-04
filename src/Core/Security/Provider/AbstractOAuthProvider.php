@@ -37,11 +37,20 @@ abstract class AbstractOAuthProvider
      */
     protected function getJson(string $url, array $headers = []): array
     {
-        return $this->decode($this->http->send(new HttpRequest('GET', $url, [
+        $response = $this->http->send(new HttpRequest('GET', $url, [
             'Accept' => 'application/json',
             'User-Agent' => 'miniPORTAL/1.0',
             ...$headers,
-        ])));
+        ]));
+        if ($response->status < 200 || $response->status >= 300) {
+            throw new \RuntimeException(sprintf(
+                'Identity provider rejected GET %s%s (HTTP %d).',
+                parse_url($url, PHP_URL_HOST),
+                parse_url($url, PHP_URL_PATH),
+                $response->status,
+            ));
+        }
+        return $this->decode($response);
     }
 
     /** @return array<string|int, mixed> */
